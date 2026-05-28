@@ -2,7 +2,15 @@ describe('Login', () => {
   
   beforeEach( () => {
     // Arrange
-    cy.visit('http://localhost:4000')
+
+    //  cy.visit('/')   esse comando usa a baseUrl definida no config.js dentro do elemento e2e
+
+    // agora, utilizaremos o visit dentro de um cy.env para pegar as variáveis de ambiente no arquivo config.js, dentro do elemento env:
+    cy.env(['baseUrl_stage']).then( ({baseUrl_stage}) => {
+      cy.visit(baseUrl_stage)
+    })
+
+    cy.screenshot('login')
 
   })
 
