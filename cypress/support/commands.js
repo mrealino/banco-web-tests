@@ -23,3 +23,10 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+// comandos customizados para interagir com a aplicação
+import './commands/common'
+
+// comandos customizados para interagir com a funcionalidades específicas
+import './commands/login'
+import './commands/transfer'
